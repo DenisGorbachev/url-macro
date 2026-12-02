@@ -57,7 +57,7 @@ const fileExists = async (path: string) => {
   }
 }
 
-type MarkdownEdit = { start: number; end: number; replacement: string }
+type MarkdownEdit = {start: number; end: number; replacement: string}
 
 const applyMarkdownEdits = (markdown: string, edits: MarkdownEdit[]) => edits
   .reduceRight((source, edit) => source.slice(0, edit.start) + edit.replacement + source.slice(edit.end), markdown)
@@ -293,7 +293,6 @@ const parts = (await Promise.all([
       includeFileIfCargoDependencyExists("clap", ".agents/crates/clap.md"),
       includeFileIfCargoDependencyExists("clap", ".agents/cli.md"),
       includeFileIfExists(".agents/project.md"),
-      includeFileIfExists(".agents/project.local.md"),
       includeFileIfExists(".agents/knowledge.md"),
       includeFileIfExists(".agents/docs.md"),
       includeFileIfPackageProfileIsEnabled("api-client", ".agents/api.md"),
