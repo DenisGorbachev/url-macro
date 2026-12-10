@@ -25,6 +25,7 @@
   - `strum`.
   - `url-macro`.
 - Every version under `dependencies` key must be specified only up to first nonzero component (good: "1", "0.3"; bad: "1.0", "0.3.3").
+  - Exception: if `cargo add` rejects a required feature, version must be the first one that has it (e.g.: "1.0.29").
 
 ## Key reqs
 
