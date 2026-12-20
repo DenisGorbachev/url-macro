@@ -25,6 +25,7 @@
   - `strum`.
   - `url-macro`.
 - Every version under `dependencies` key must be specified only up to first nonzero component (good: "1", "0.3"; bad: "1.0", "0.3.3").
+  - Exception: if `cargo add` rejects a required feature, version must be the first one that has it (e.g.: "1.0.29").
 
 ## Key reqs
 
@@ -40,8 +41,7 @@
 ## HTTP Client reqs
 
 - Must be a struct.
-- Must have attrs:
-  - `#[derive(From, Into, Eq, PartialEq, Clone, Debug)]`.
+- Should derive `From`, `Into`, `Clone`, `Debug`.
 - Must have fields:
   - `pub inner: HttpClient` (`use reqwest::Client as HttpClient;`).
   - `pub base: Url`.
@@ -64,8 +64,7 @@ A type that meets one of:
 
 ## API interface type reqs
 
-- Must derive `Clone`, `Debug`.
-- Should derive `Serialize`, `Deserialize`, `Eq`, `PartialEq`, `Hash`.
+- Should derive `Serialize`, `Deserialize`, `Eq`, `PartialEq`, `Hash`, `Clone`, `Debug`.
 - Should not contain manual `Serialize` and `Deserialize` impls.
 - Should use type-level `serde` attrs (e.g.: `rename_all`).
 
@@ -82,7 +81,7 @@ A type that meets one of:
 
 - Must meet [API interface type reqs](#api-interface-type-reqs).
 - Ident must end with "RequestRef".
-- Must derive `Copy`.
+- Should derive `Copy`.
 - Every field must be an immutable ref.
 
 ## Request own type reqs
