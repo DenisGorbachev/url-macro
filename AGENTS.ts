@@ -162,7 +162,9 @@ export const renderXmlFile = (path: string, contents: string) =>
     {format: {indent: "", breakline: 0}},
   ).trimEnd()
 
-const includeFile = async (path: string, headingLevel = 3) => renderFileContents(path, await Deno.readTextFile(resolvePath(path)), renderPath(path), headingLevel)
+const includeFile = async (path: string, headingLevel = 3, transform = (contents: string) => contents) => renderFileContents(path, transform(await Deno.readTextFile(resolvePath(path))), renderPath(path), headingLevel)
+
+const elideLongStrings = (contents: string) => contents.replaceAll(/"([^"\s]{20})[^"\s]{80,}"/g, '"$1…"')
 
 const renderFileContents = (path: string, contents: string, pathToRender: string, headingLevel: number) => isMarkdownPath(path) ? shiftHeadings(rebaseMarkdownLinks(contents, path), headingLevel) : renderCodeFile(pathToRender, contents, headingLevel)
 
@@ -306,7 +308,7 @@ const parts = (await Promise.all([
     "## Project files",
     [
       includeFile("mise.toml"),
-      includeFile("fnox.toml"),
+      includeFile("fnox.toml", 3, elideLongStrings),
       includeAllCargoFilesIfExists(["Cargo.toml"], 3),
       includeAllCargoFilesIfExists(["src/lib.rs", "src/main.rs"], 3),
     ],
