@@ -473,7 +473,7 @@ fd = "10.4.2"
 "npm:@commitlint/types" = "19.5.0"
 "npm:skills" = "1.5.24"
 "cargo:https://github.com/DenisGorbachev/cargo-insert-docs" = { version = "rev:9bccf15cc367a50d2652b0eaf5da7faf5929c666", crate = "cargo-insert-docs", locked = true }
-"cargo:https://github.com/DenisGorbachev/repotasks" = { version = "rev:ae4408f4f1a8f90ee184539e1f599f50e90eb43e", locked = true }
+"cargo:https://github.com/DenisGorbachev/repotasks" = { version = "rev:602974690ac30a38eb6fff4d45e8f1fc1fb350cf", locked = true }
 "cargo:cargo-hack" = "0.6.33"
 "cargo:cargo-nextest" = "0.9.145"
 "cargo:cargo-expand" = "1.0.114"
@@ -631,8 +631,8 @@ env = "exec"
 keychain = { type = "keychain", service = "rust-private-lib-template" }
 pass = { type = "password-store", prefix = "rust-private-lib-template/" }
 age = { type = "age", recipients = [
-    "age1sf4r4amev2svqr6llwg8hgtz9n7p5qdh7hh0mavcshzfrmgfduksnq3hql",
-    "age1605gsnxpe536sprwccyumq74veg0g80u55n8ggems0t8deau6qdsfnq3m3"
+    "age1pq1knztdh2fs53gw…",
+    "age1pq1u6n9q7f380jze…"
 ] }
 ```
 
