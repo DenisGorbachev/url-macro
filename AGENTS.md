@@ -473,7 +473,7 @@ fd = "10.4.2"
 "npm:@commitlint/types" = "19.5.0"
 "npm:skills" = "1.5.24"
 "cargo:https://github.com/DenisGorbachev/cargo-insert-docs" = { version = "rev:9bccf15cc367a50d2652b0eaf5da7faf5929c666", crate = "cargo-insert-docs", locked = true }
-"cargo:https://github.com/DenisGorbachev/repotasks" = { version = "rev:602974690ac30a38eb6fff4d45e8f1fc1fb350cf", locked = true }
+"cargo:https://github.com/DenisGorbachev/repotasks" = { version = "rev:b60a48653727d60d07e25251124337bd058add9f", locked = true }
 "cargo:cargo-hack" = "0.6.33"
 "cargo:cargo-nextest" = "0.9.145"
 "cargo:cargo-expand" = "1.0.114"
