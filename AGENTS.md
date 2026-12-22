@@ -502,7 +502,7 @@ run = [{ tasks = ["lint", "test:ci"] }]
 depends = ["test:code", "test:docs"]
 
 [tasks."lint"]
-depends = ["lint:name", "lint:configs", "lint:code", "lint:code:style", "lint:shell", "lint:nu", "lint:docs", "lint:generated", "lint:reports"]
+depends = ["lint:name", "lint:configs", "lint:deps", "lint:code", "lint:code:style", "lint:shell", "lint:nu", "lint:docs", "lint:generated", "lint:reports"]
 
 [tasks."lint:name"]
 run = [{ task = "fix:name", args = ["--check"] }]
@@ -515,6 +515,9 @@ run = [{ task = "fix:cargo", args = ["--check"] }]
 
 [tasks."lint:configs:fnox"]
 run = [{ task = "fix:fnox" }]
+
+[tasks."lint:deps"]
+run = [{ task = "fix:deps", args = ["--check"] }]
 
 [tasks."lint:code"]
 run = "cargo hack clippy --locked --workspace --all-targets --each-feature -- -D warnings"
@@ -577,7 +580,7 @@ run = [{ task = "nu", args = ["nufmt", "--shebang"] }]
 run = [{ task = "lint:shell", args = ["--fix"] }]
 
 [tasks."fix:code:warnings"]
-depends = ["fix:cargo"]
+depends = ["fix:cargo", "fix:deps"]
 # second pass is needed because "cargo clippy --fix" exits with 0 even if some warnings remain
 env = { __CARGO_FIX_YOLO = 'yeah' }
 run = [
